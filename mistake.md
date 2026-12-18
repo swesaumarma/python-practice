@@ -19,3 +19,12 @@
   - Wrap the filename in quotes: `git add "Hello world.py"`
   - Or stage all files at once: `git add .`
   - **Best Practice:** Use underscores (`_`) instead of spaces in filenames (e.g., `hello_world.py`).
+  
+## 3. Accidentally Creating an Empty File Instead of a Folder (`.gitkeep` Workflow)
+- **Issue:** Initially created a file named `testempty` in VS Code instead of a folder, causing `git status` to track it as a bare file (`testempty`).
+- **Cause:** Git does not track empty directories, only files.
+- **Fix (via VS Code UI):**
+  1. Delete the accidental `testempty` file.
+  2. Create a new **folder** named `testempty` in VS Code.
+  3. Create an empty file named `.gitkeep` (starts with a dot `.`, not a comma `,`) inside the folder.
+- **Verification:** `git status` now lists `testempty/` with a trailing slash.
