@@ -28,3 +28,10 @@
   2. Create a new **folder** named `testempty` in VS Code.
   3. Create an empty file named `.gitkeep` (starts with a dot `.`, not a comma `,`) inside the folder.
 - **Verification:** `git status` now lists `testempty/` with a trailing slash.
+
+## 4. Fixing a Typo or Wrong Message in a Git Commit
+- **Issue:** Made a typo or wrote the wrong message while running `git commit -m "..."`.
+- **Fix (If NOT pushed yet):**
+  Amend the most recent commit message directly:
+  ```bash
+  git commit --amend -m "New correct commit message"
