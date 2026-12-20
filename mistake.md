@@ -1,5 +1,3 @@
-# Git & Terminal Mistakes Log
-
 ## 1. `ls -a` Not Working in VS Code Terminal
 - **Issue:** `ls -a` works in Git Bash, but gives an error in the default VS Code terminal (PowerShell).
 - **Cause:** Git Bash is a Linux-style terminal, whereas VS Code uses Windows PowerShell by default.
@@ -9,8 +7,6 @@
     ls -Force
     ```
   - Or change the default VS Code terminal to **Git Bash** (click the down arrow next to `+` -> `Select Default Profile` -> `Git Bash`).
-
----
 
 ## 2. Running `git add` on Filenames with Spaces
 - **Issue:** Running `git add hello world.py` returns `fatal: pathspec 'hello' did not match any files`.
@@ -35,3 +31,14 @@
   Amend the most recent commit message directly:
   ```bash
   git commit --amend -m "New correct commit message"
+
+## 5. `fatal: not a git repository (or any of the parent directories): .git`
+- **Issue:** Running `git status` or `git add .` fails with `not a git repository`.
+- **Cause:** Git has not been initialized in the current folder (missing `.git` directory), or the terminal is open in the wrong directory.
+- **Fix:**
+  - If it's a new project, initialize Git first:
+    ```bash
+    git init
+    ```
+  - If the repo is inside a subfolder, navigate into it with `cd <folder-name>` and retry.
+
