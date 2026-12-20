@@ -63,4 +63,35 @@
   git commit -m "Rename file.py to File.py"
   git push
 
+---
+
+## Mistake: String Concatenation Instead of Integer Addition (`input()`)
+
+### Problem Code
+```python
+x = input("what's x? ")
+y = input("what's y? ")
+z = x + y
+print(z)
+```
+
+### Observed Output
+```text
+what's x? 3
+what's y? 2
+32
+```
+
+### Why It Happened
+- When the `+` operator is used with strings, it performs **concatenation** (joining text together) instead of mathematical addition.
+- The `input()` function always returns a **string (`str`)** value—so `"3"` and `"2"` joined together to become `"32"` instead of `5`.
+
+### Fix
+```python
+x = int(input("what's x? "))
+y = int(input("what's y? "))
+z = x + y
+print(z)  # Output: 5
+```
+
 
